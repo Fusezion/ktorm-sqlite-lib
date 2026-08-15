@@ -1,22 +1,30 @@
 plugins {
 	kotlin("jvm") version "2.4.10"
+	`java-library`
+	`maven-publish`
 }
 
-group = "dev.lyric"
-version = "1.0-SNAPSHOT"
+group = "dev.lyric.ktorm"
+version = "1.0.0"
 
 repositories {
 	mavenCentral()
 }
 
 dependencies {
-	testImplementation(kotlin("test"))
+	api("org.ktorm:ktorm-core:4.2.1")
+	compileOnly("org.xerial:sqlite-jdbc:3.53.2.1")
+	compileOnly(kotlin("reflect"))
 }
 
 kotlin {
 	jvmToolchain(25)
 }
 
-tasks.test {
-	useJUnitPlatform()
+publishing {
+	publications {
+		create<MavenPublication>("maven") {
+			from(components["java"])
+		}
+	}
 }
